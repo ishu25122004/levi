@@ -10,6 +10,8 @@ import cors from "cors";
 import helmet from "helmet";
 import morgan from "morgan";
 import authRoutes from "./routes/auth";
+import appointmentRoutes from "./routes/appointment";
+import dailyEntryRoutes from "./routes/DailyEntry";
 import { errorHandler } from "./middleware/errorHandler";
 import ChatRouter from "./routes/chat";
 import moodRouter from "./routes/mood";
@@ -43,6 +45,9 @@ app.use("/auth",authRoutes);
 app.use("/chat",ChatRouter);
 app.use("/api/mood",moodRouter);
 app.use("/api",activityRoutes);
+app.use("/api/appointments", appointmentRoutes);
+app.use("/api/daily-entries", dailyEntryRoutes);
+
 //error handler
 app.use(errorHandler);
 
